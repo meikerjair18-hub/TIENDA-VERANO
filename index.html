@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda de verano</title>
+<meta name="claude:search" content="Tienda online de repelentes, espirales y ventiladores con precios en soles, con buscador, categorías, carrito lateral y vista rápida de producto. El cliente paga por Yape o Plin para separar y envía su pedido por WhatsApp para recogerlo en la tienda. Diseño de tienda virtual turquesa y amarillo.">
+<meta name="description" content="Repelentes, espirales y ventiladores. Separa con Yape o Plin y recoge en tienda. Av. José María Eguren 150, frente al Mercado Mayorista.">
+<meta property="og:title" content="Repelentes y ventiladores · Separa y recoge en tienda">
+<meta property="og:description" content="Paga con Yape o Plin, envía tu pedido por WhatsApp y recógelo sin hacer cola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1819);--ink:light-dark(#0f1f1f,#eaf4f3);--mut:light-dark(#566a6a,#a9bdbc);--card:light-dark(#f2f6f5,#142527);--pic:light-dark(#e4efed,#1b3134);--line:light-dark(#dce6e4,#28403f);--teal:#0b5d63;--teal2:#08454a;--sun:#ffc93c;--coral:#e23d4b;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(32px,5vw,64px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;min-height:46px;padding:0 22px;font-weight:800;cursor:pointer;text-decoration:none}
+.b-sun{background:var(--sun);color:#1a1400}.b-teal{background:var(--teal);color:#fff}.b-wa{background:var(--wa);color:#fff}
+.b-ghost{background:transparent;border:2px solid currentColor}
+/* top */
+.ann{background:var(--coral);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--teal2);color:#fff;box-shadow:0 2px 10px #0003}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font-size:18px;line-height:1.1}
+.logo small{font-size:13px;opacity:.85}
+.search{position:relative;max-width:520px;width:100%;justify-self:center}
+.search input{width:100%;height:46px;border-radius:999px;border:0;padding:0 18px 0 44px;font-size:16px;background:#fff;color:#0f1f1f}
+.search svg{position:absolute;left:15px;top:13px;width:20px;height:20px;stroke:#4b5f5f}
+.cartbtn{position:relative;background:var(--sun);color:#1a1400;border:0;border-radius:999px;height:46px;padding:0 16px 0 14px;display:flex;align-items:center;gap:8px;font-weight:800;cursor:pointer}
+.cartbtn svg{width:22px;height:22px}
+.badge{background:var(--coral);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+nav{background:var(--teal);color:#fff}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:11px 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--sun)}
+/* hero carousel */
+.hero{position:relative;background:var(--teal)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar,nav .wrap::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;color:#fff}
+.slide .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:clamp(28px,4vw,56px)}
+.slide h1,.slide h2{font-size:clamp(32px,5vw,52px);font-weight:800}
+.slide p{font-size:17px;margin:12px 0 18px;max-width:32em;opacity:.95}
+.slide svg{width:100%;height:auto}
+.s2{background:var(--teal2)}
+.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:#ffffff70;cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--sun);width:28px;border-radius:999px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:22px;cursor:pointer}
+.arrow.l{left:10px}.arrow.r{right:10px}
+/* benefits */
+.ben{background:var(--sun);color:#1a1400}
+.ben .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:18px}
+.ben div{display:flex;gap:10px;align-items:center;font-size:15px}
+.ben svg{width:34px;height:34px;flex:none}
+.ben b{display:block;font-size:16px}
+/* categories */
+h2.t{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.cat{position:relative;border-radius:20px;overflow:hidden;min-height:190px;display:flex;align-items:flex-end;padding:22px;text-decoration:none;color:#fff;cursor:pointer;border:0;text-align:left}
+.cat.z{background:var(--coral)}.cat.v{background:var(--teal)}
+.cat svg{position:absolute;right:10px;top:10px;width:46%;height:auto;opacity:.95}
+.cat span{position:relative;font-size:26px;font-weight:800;line-height:1.1}
+.cat small{display:block;font-size:15px;font-weight:600;opacity:.95;margin-top:4px}
+/* products */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:2px solid var(--teal);background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--teal);color:#fff}
+select{height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .pic{position:relative;background:var(--pic);aspect-ratio:1;display:grid;place-items:center;border:0;padding:0;cursor:pointer;width:100%}
+.card .pic svg{width:58%;height:auto}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .tag{position:absolute;left:10px;top:10px;background:var(--coral);color:#fff;font-size:13px;font-weight:800;border-radius:6px;padding:3px 9px}
+.card .tag.s{background:var(--sun);color:#1a1400}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:17px;font-weight:800}
+.card .d{color:var(--mut);font-size:14px}
+.price{font-size:24px;font-weight:800;margin:6px 0 10px}
+.card .btn{margin-top:auto;width:100%}
+.sh{display:none}
+.none{color:var(--mut);padding:20px 0}
+/* how */
+.how{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.step{background:var(--bg);border-radius:18px;padding:18px}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-bottom:8px}
+.step b{display:block;font-size:18px;margin-bottom:4px}
+/* store */
+.store{background:var(--teal2);color:#fff}
+.store .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.store h2{color:var(--sun)}
+.store dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:18px 0}
+.store dt{font-weight:800}.store dd{margin:0}
+.store .acts{display:flex;gap:10px;flex-wrap:wrap}
+.store svg{width:100%;height:auto;border-radius:20px}
+footer{background:#071f22;color:#cfe0de;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:36px}
+footer h3{color:#fff;font-size:16px;margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer .pays{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+footer .pays span{background:#fff;color:#1a1a1a;font-weight:800;border-radius:6px;padding:4px 10px;font-size:14px}
+.copy{border-top:1px solid #ffffff22;text-align:center;padding:14px 16px;font-size:13px;color:#9fb6b4}
+.wafab{position:fixed;right:16px;bottom:16px;z-index:15;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px #0004}
+.wafab svg{width:32px;height:32px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:40;display:none}
+.ov.open{display:block}
+.shade{position:absolute;inset:0;background:#0009}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--bg);display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;cursor:pointer}
+.db{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.df{border-top:1px solid var(--line);padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.prog{display:flex;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.prog span{flex:1;border-top:4px solid var(--line);padding-top:4px}
+.prog span.on{border-color:var(--teal);color:var(--ink)}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.li .th{width:64px;height:64px;border-radius:12px;background:var(--pic);display:grid;place-items:center;overflow:hidden}
+.li .th svg{width:70%}.li .th img{width:100%;height:100%;object-fit:cover}
+.li b{display:block;font-size:15px}
+.li small{color:var(--mut)}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;margin-top:4px}
+.qty button{width:40px;height:40px;border:0;background:transparent;font-size:19px;cursor:pointer;border-radius:999px}
+.qty span{min-width:26px;text-align:center;font-weight:800}
+.rm{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:14px;padding:6px}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:800}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+label{display:block;font-weight:600;font-size:15px}
+.in{width:100%;font-size:16px;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);margin-top:4px;height:auto}
+.radios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radios label{border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:48px}
+.radios label:has(input:checked){border-color:var(--teal);background:var(--card)}
+.pay{background:var(--sun);color:#1a1400;border-radius:14px;padding:14px}
+.pay big{display:block;font-size:26px;font-weight:800}
+.pay .num{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.pay .num b{font-size:22px}
+.cp{border:2px solid #1a1400;background:transparent;border-radius:999px;padding:4px 12px;font-weight:800;cursor:pointer;min-height:36px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.err{color:var(--coral);font-weight:600;font-size:15px}
+.small{font-size:14px;color:var(--mut)}
+.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:var(--bg);border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.modal .mp{background:var(--pic);display:grid;place-items:center;aspect-ratio:1}
+.modal .mp svg{width:60%}.modal .mp img{width:100%;height:100%;object-fit:cover}
+.modal .mi{padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+.modal .x{position:absolute;right:12px;top:12px}
+.modal h2{font-size:28px;padding-right:50px}
+.modal ul{margin:0;padding-left:20px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0f1f1f;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;z-index:60;transition:.2s}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:860px){.hd{grid-template-columns:minmax(0,1fr) auto}.search{grid-column:1/-1;grid-row:2;max-width:none}.ben .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.slide .wrap,.store .wrap,.modal{grid-template-columns:minmax(0,1fr)}.slide svg{max-width:380px;margin:0 auto}.arrow{display:none}.cats{grid-template-columns:minmax(0,1fr)}.cat{min-height:150px}.steps,footer .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:15px}.price{font-size:20px}.card .body{padding:10px}.cartbtn .lbl{display:none}.lg{display:none}.sh{display:inline}.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="ann" id="ann">Separa con Yape o Plin y recoge en tienda · Lun a sáb 9:00 a. m. – 7:30 p. m. · Dom hasta 5:00 p. m.</div>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#inicio" aria-label="Inicio">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffc93c"/><g transform="translate(20 20)" fill="#0b5d63"><path d="M0 0C3-12 13-14 14-9S7 0 0 0Z"/><path d="M0 0C3-12 13-14 14-9S7 0 0 0Z" transform="rotate(120)"/><path d="M0 0C3-12 13-14 14-9S7 0 0 0Z" transform="rotate(240)"/><circle r="3.5" fill="#e23d4b"/></g></svg>
+      <span><b id="shopName">Repelentes y ventiladores</b><small id="shopCity">Trujillo</small></span>
+    </a>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar repelente, espiral, ventilador…" aria-label="Buscar productos" autocomplete="off"></div>
+    <button class="cartbtn" id="openCart" type="button" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span class="lbl">Carrito</span><span class="badge" id="count">0</span></button>
+  </div>
+  <nav aria-label="Secciones"><div class="wrap">
+    <a href="#inicio">Inicio</a><a href="#productos" data-go="z">Contra zancudos</a><a href="#productos" data-go="v">Ventiladores</a><a href="#productos" data-go="all">Todos los productos</a><a href="#como-comprar">Cómo comprar</a><a href="#tienda">Dónde estamos</a>
+  </div></nav>
+</header>
+
+<section class="hero" id="inicio" aria-label="Promociones">
+  <div class="slides" id="slides">
+    <div class="slide"><div class="wrap">
+      <div>
+        <h1>Que el zancudo no te quite el sueño</h1>
+        <p>Repelentes, espirales y repelentes eléctricos. Separa desde tu celular y recógelo sin hacer cola.</p>
+        <a class="btn b-sun" href="#productos" data-go="z">Ver repelentes</a>
+      </div>
+      <svg viewBox="0 0 520 360" role="img" aria-label="Repelente en spray, repelente eléctrico y espiral">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14808a"/><stop offset="1" stop-color="#0b5d63"/></linearGradient><linearGradient id="bt" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d7e8e6"/></linearGradient></defs>
+        <rect width="520" height="360" rx="28" fill="url(#g1)"/>
+        <circle cx="420" cy="70" r="40" fill="#0f1f1f" opacity=".25"/><circle cx="408" cy="62" r="40" fill="#f4f1d0"/>
+        <rect y="282" width="520" height="78" fill="#08454a"/>
+        <ellipse cx="160" cy="292" rx="70" ry="10" fill="#06363a"/>
+        <rect x="118" y="120" width="84" height="170" rx="18" fill="url(#bt)"/><rect x="118" y="120" width="22" height="170" rx="11" fill="#fff"/>
+        <rect x="118" y="175" width="84" height="62" fill="#e23d4b"/><text x="160" y="213" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#fff">120 ml</text>
+        <rect x="138" y="88" width="44" height="34" rx="6" fill="#0f1f1f"/><rect x="164" y="76" width="38" height="16" rx="5" fill="#0f1f1f"/>
+        <g fill="#fff" opacity=".8"><circle cx="216" cy="82" r="4"/><circle cx="232" cy="72" r="3"/><circle cx="232" cy="94" r="3"/><circle cx="248" cy="82" r="2.5"/></g>
+        <ellipse cx="300" cy="292" rx="46" ry="8" fill="#06363a"/>
+        <rect x="262" y="180" width="76" height="106" rx="18" fill="#fff"/><rect x="262" y="180" width="18" height="106" rx="9" fill="#eef6f5"/>
+        <rect x="276" y="196" width="48" height="30" rx="4" fill="#0b5d63"/><rect x="282" y="202" width="36" height="18" rx="3" fill="#5bb8be"/><circle cx="300" cy="252" r="9" fill="#e23d4b"/>
+        <ellipse cx="430" cy="294" rx="50" ry="10" fill="#06363a"/>
+        <path d="M430 284c-22 0-36-7-36-14s16-14 36-14 30 6 30 12-12 10-28 10-24-4-24-8 9-7 21-7 16 3 16 5" fill="none" stroke="#3a6b2e" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="446" cy="270" r="4.5" fill="#ff7a3c"/><path d="M446 262c-10-12 10-20 0-32s8-20 0-32" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(330 96)"><ellipse rx="10" ry="4" fill="#0f1f1f"/><circle cx="11" r="4" fill="#0f1f1f"/><path d="M14 0h12M-2 0l-8 12M2 0l-4 13M6 0l2 12" stroke="#0f1f1f" stroke-width="1.6"/><ellipse cx="-2" cy="-9" rx="9" ry="4" fill="#fff" opacity=".7" transform="rotate(-25 -2 -9)"/><path d="M-24-24 24 24" stroke="#e23d4b" stroke-width="6" stroke-linecap="round"/><circle r="30" fill="none" stroke="#e23d4b" stroke-width="5"/></g>
+      </svg>
+    </div></div>
+    <div class="slide s2"><div class="wrap">
+      <div>
+        <h2>Ventiladores para el calor de verano</h2>
+        <p>Tres modelos desde S/ 90. Quedan pocas unidades: sepáralo hoy y pásalo a recoger.</p>
+        <a class="btn b-sun" href="#productos" data-go="v">Ver ventiladores</a>
+      </div>
+      <svg viewBox="0 0 520 360" role="img" aria-label="Ventilador de pie bajo el sol">
+        <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5d63"/><stop offset="1" stop-color="#08454a"/></linearGradient><linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#8fd8dc"/><stop offset="1" stop-color="#4fb3b9"/></linearGradient></defs>
+        <rect width="520" height="360" rx="28" fill="url(#g2)"/>
+        <circle cx="420" cy="78" r="64" fill="#ffc93c" opacity=".2"/><circle cx="420" cy="78" r="44" fill="#ffc93c"/>
+        <rect y="290" width="520" height="70" fill="#06363a"/>
+        <rect x="250" y="190" width="20" height="104" rx="8" fill="#e7f1f0"/>
+        <ellipse cx="260" cy="298" rx="72" ry="14" fill="#fff"/>
+        <circle cx="260" cy="140" r="104" fill="#0a4d52"/>
+        <g transform="translate(260 140)"><path d="M0 0C20-70 70-80 76-50 82-20 40 0 0 0Z" fill="url(#bl)"/><path d="M0 0C20-70 70-80 76-50 82-20 40 0 0 0Z" fill="url(#bl)" transform="rotate(120)"/><path d="M0 0C20-70 70-80 76-50 82-20 40 0 0 0Z" fill="url(#bl)" transform="rotate(240)"/><circle r="18" fill="#ffc93c"/><circle r="7" fill="#08454a"/></g>
+        <circle cx="260" cy="140" r="98" fill="none" stroke="#fff" stroke-width="6"/>
+        <g stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"><circle cx="260" cy="140" r="70"/><circle cx="260" cy="140" r="42"/><path d="M260 42V238M162 140H358M191 71 329 209M329 71 191 209"/></g>
+        <g stroke="#bfeff2" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"><path d="M380 150q20-10 40 0t40 0"/><path d="M390 185q20-10 40 0t40 0"/><path d="M60 150q20-10 40 0t40 0"/></g>
+      </svg>
+    </div></div>
+  </div>
+  <button class="arrow l" id="prev" type="button" aria-label="Anterior">‹</button>
+  <button class="arrow r" id="next" type="button" aria-label="Siguiente">›</button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="ben" aria-label="Beneficios"><div class="wrap">
+  <div><svg viewBox="0 0 34 34"><rect x="7" y="3" width="20" height="28" rx="4" fill="#1a1400"/><rect x="10" y="7" width="14" height="18" rx="2" fill="#ffc93c"/><path d="M13 16l3 3 5-6" stroke="#1a1400" stroke-width="2.4" fill="none"/></svg><span><b>Paga con Yape o Plin</b>Sin tarjeta</span></div>
+  <div><svg viewBox="0 0 34 34"><path d="M4 14 17 5l13 9v16H4Z" fill="#1a1400"/><rect x="13" y="19" width="8" height="11" fill="#ffc93c"/></svg><span><b>Recojo en tienda</b>Sin costo de envío</span></div>
+  <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="#1a1400"/><path d="M17 9v8l5 4" stroke="#ffc93c" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Separado 48 horas</b>Tras confirmar tu pago</span></div>
+  <div><svg viewBox="0 0 34 34"><path d="M17 3a14 14 0 0 0-12 21L3 31l7-2A14 14 0 1 0 17 3Z" fill="#1a1400"/><path d="M12 11c0 6 5 11 11 11l2-3-3-2-2 1c-2-1-4-3-5-5l1-2-2-3Z" fill="#ffc93c"/></svg><span><b>Atención por WhatsApp</b>Te respondemos rápido</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="t">Categorías</h2>
+  <div class="cats">
+    <button class="cat z" type="button" data-go="z">
+      <svg viewBox="0 0 160 120"><path d="M80 100c-30 0-48-10-48-20s22-20 48-20 40 8 40 16-16 14-38 14-30-5-30-10 12-9 28-9 20 4 20 6" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/><path d="M110 52c-10-12 10-18 0-30s8-18 0-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>
+      <span>Contra zancudos<small>Repelentes y espirales desde S/ 4</small></span>
+    </button>
+    <button class="cat v" type="button" data-go="v">
+      <svg viewBox="0 0 160 120"><circle cx="90" cy="54" r="48" fill="#ffffff22"/><g transform="translate(90 54)" fill="#8fd8dc"><path d="M0 0C8-30 32-34 34-22S16 0 0 0Z"/><path d="M0 0C8-30 32-34 34-22S16 0 0 0Z" transform="rotate(120)"/><path d="M0 0C8-30 32-34 34-22S16 0 0 0Z" transform="rotate(240)"/><circle r="8" fill="#ffc93c"/></g><circle cx="90" cy="54" r="45" fill="none" stroke="#fff" stroke-width="4"/></svg>
+      <span>Ventiladores<small>Tres modelos desde S/ 90</small></span>
+    </button>
+  </div>
+</div></section>
+
+<section class="band" id="productos" style="padding-top:0"><div class="wrap">
+  <h2 class="t" id="ptitle">Todos los productos</h2>
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <label for="sort" style="display:flex;align-items:center;gap:8px;font-weight:600">Ordenar <select id="sort"><option value="dest">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="small" style="margin-top:16px">Precios en soles (S/). Stock sujeto a confirmación: si algo se agotó en tienda, te devolvemos el pago o lo cambias.</p>
+</div></section>
+
+<section class="band how" id="como-comprar"><div class="wrap">
+  <h2 class="t">Cómo comprar</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><b>Agrega al carrito</b>Elige tus productos y las cantidades.</div>
+    <div class="step"><i>2</i><b>Paga con Yape o Plin</b>El total exacto, al número que te mostramos.</div>
+    <div class="step"><i>3</i><b>Envía tu pedido</b>Por WhatsApp, con la captura del pago.</div>
+    <div class="step"><i>4</i><b>Recoge en tienda</b>Te confirmamos y pasas con tu código.</div>
+  </div>
+</div></section>
+
+<section class="band store" id="tienda"><div class="wrap">
+  <div>
+    <h2 class="t">Dónde recoger</h2>
+    <dl>
+      <dt>Dirección</dt><dd id="addr"></dd>
+      <dt>Referencia</dt><dd id="ref"></dd>
+      <dt>Horario</dt><dd id="hours"></dd>
+      <dt>WhatsApp</dt><dd id="wa"></dd>
+    </dl>
+    <div class="acts"><a class="btn b-sun" id="map" href="#" target="_blank" rel="noopener">Ver en Google Maps</a><a class="btn b-ghost" id="waBtn" href="#" target="_blank" rel="noopener">Escríbenos</a></div>
+  </div>
+  <svg viewBox="0 0 480 300" role="img" aria-label="Fachada de tienda color naranja">
+    <rect width="480" height="300" fill="#0b5d63"/><rect y="240" width="480" height="60" fill="#06363a"/>
+    <rect x="70" y="60" width="340" height="190" fill="#f28a2e"/><rect x="70" y="60" width="340" height="24" fill="#d9701a"/>
+    <rect x="96" y="100" width="130" height="150" fill="#2c1a0c"/><rect x="104" y="108" width="114" height="142" fill="#ffd9a8" opacity=".25"/>
+    <rect x="250" y="110" width="136" height="80" rx="4" fill="#ffe7c7"/><g fill="#0b5d63"><circle cx="290" cy="150" r="22"/><rect x="330" y="130" width="16" height="40" rx="4" fill="#e23d4b"/><rect x="354" y="140" width="22" height="30" rx="3" fill="#ffc93c"/></g>
+    <path d="M60 84h360l-20 26H80Z" fill="#ffc93c"/><path d="M80 110 60 84h40l-10 26Zm60 0-10-26h40l-10 26Zm60 0-10-26h40l-10 26Zm60 0-10-26h40l-10 26Zm60 0-10-26h40l-10 26Z" fill="#e23d4b"/>
+  </svg>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div><h3 id="fName">Repelentes y ventiladores</h3><p id="fAddr"></p><p id="fHours" style="margin-top:6px"></p></div>
+    <div><h3>Ayuda</h3><a href="#como-comprar">Cómo comprar</a><a href="#tienda">Dónde recoger</a><a id="fWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><h3>Medios de pago</h3><div class="pays"><span>Yape</span><span>Plin</span><span>Efectivo en tienda</span></div><p class="small" style="color:#9fb6b4;margin-top:10px">Libro de reclamaciones disponible en tienda.</p></div>
+  </div>
+  <div class="copy" id="copy"></div>
+</footer>
+
+<a class="wafab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Z" fill="#fff"/><path d="M11.4 9.6c-.4 0-1 .1-1.4.7-.5.6-1.3 1.6-1.3 3.4 0 2 1.4 3.9 1.6 4.2.2.3 2.8 4.4 6.9 6 3.4 1.3 4.1 1 4.8.9.8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.8-1.4c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.5.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7l-1.3-3.1c-.3-.8-.7-.7-.9-.7Z" fill="#1f9d55"/></svg></a>
+
+<!-- vista rápida -->
+<div class="ov" id="qv" aria-hidden="true"><div class="shade" data-close="qv"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qvT">
+    <div class="mp" id="qvP"></div>
+    <div class="mi">
+      <button class="x" type="button" data-close="qv" aria-label="Cerrar">×</button>
+      <h2 id="qvT"></h2><p class="small" id="qvD"></p>
+      <div class="price" id="qvPr"></div>
+      <ul id="qvL"></ul>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button type="button" id="qvM" aria-label="Menos">−</button><span id="qvQ">1</span><button type="button" id="qvPl" aria-label="Más">+</button></div><button class="btn b-teal" type="button" id="qvAdd" style="flex:1">Agregar al carrito</button></div>
+      <p class="small" id="qvS"></p>
+    </div>
+  </div>
+</div>
+
+<!-- carrito -->
+<div class="ov" id="cart" aria-hidden="true"><div class="shade" data-close="cart"></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cT">
+    <div class="dh"><h2 id="cT">Tu carrito</h2><button class="x" type="button" data-close="cart" aria-label="Cerrar">×</button></div>
+    <div class="db">
+      <div class="prog" id="prog"><span class="on">1. Carrito</span><span>2. Datos y pago</span><span>3. Enviar</span></div>
+      <div id="step1"><div id="lines"></div></div>
+      <form id="step2" novalidate hidden style="display:flex;flex-direction:column;gap:12px">
+        <label for="nombre">Nombre y apellido<input class="in" type="text" id="nombre" autocomplete="name"></label>
+        <label for="celular">Celular<input class="in" type="tel" id="celular" inputmode="numeric" autocomplete="tel" placeholder="9XX XXX XXX"></label>
+        <label for="recojo">Día de recojo<select class="in" id="recojo"></select></label>
+        <div><span style="font-weight:600;font-size:15px">Medio de pago</span>
+          <div class="radios" style="margin-top:4px"><label><input type="radio" name="metodo" id="m-yape" value="Yape" checked> Yape</label><label><input type="radio" name="metodo" id="m-plin" value="Plin"> Plin</label></div>
+        </div>
+        <div class="pay" id="payBox"></div>
+        <label for="operacion">N° de operación del pago<input class="in" type="text" id="operacion" inputmode="numeric" placeholder="Aparece en tu constancia"></label>
+        <label class="check"><input type="checkbox" id="acepto"> Ya pagué el total y enviaré la captura por WhatsApp. El pedido se separa cuando la tienda confirma el pago.</label>
+      </form>
+    </div>
+    <div class="df">
+      <div class="tot"><span>Total</span><span id="total">S/ 0.00</span></div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn b-teal" type="button" id="toPay">Continuar con el pago</button>
+      <a class="btn b-wa" id="send" href="#" target="_blank" rel="noopener" hidden>Enviar pedido por WhatsApp</a>
+      <button class="rm" type="button" id="back" hidden>Volver al carrito</button>
+      <p class="small" id="code"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ====== DATOS DE LA TIENDA ====== */
+const TIENDA={
+  nombre:'Repelentes y ventiladores',
+  ciudad:'Trujillo',
+  direccion:'Av. José María Eguren 150',
+  referencia:'Frente al Mercado Mayorista, tienda color naranja',
+  horario:'Lunes a sábado de 9:00 a. m. a 7:30 p. m. Domingo de 9:00 a. m. a 5:00 p. m.',
+  cierre:d=>d===0?[17,0]:[19,30],      // hora de cierre por día (0 = domingo)
+  whatsapp:'934881665',
+  yape:'934881665', titularYape:'Meiker Villacorta',
+  plin:'923429965', titularPlin:'Almendra Valderrama',
+  horasSeparacion:48
+};
+/* Precios = los que se cobran en tienda. Stock = hoja 'Avance' al 16-dic-2026.
+   Para poner foto: sube la imagen a la carpeta fotos/ y escribe su nombre en img, ej. img:'fotos/floresta.jpg' */
+const PRODUCTOS=[
+  {id:'floresta',cat:'z',n:'Repelente Floresta Familiar',d:'Loción en spray, 120 ml',p:16,stock:478,ic:'spray',img:'',det:['Spray de 120 ml','Para toda la familia','Aplícalo sobre la piel expuesta']},
+  {id:'cock',cat:'z',n:'Repelente eléctrico Cock',d:'Máquina + 15 pastillas',p:18,stock:202,ic:'plug',img:'',det:['Incluye el aparato y 15 pastillas','Se enchufa a la pared','Ideal para el dormitorio']},
+  {id:'gallo',cat:'z',n:'Espiral GALLO',d:'Cajita de 10 espirales',p:5,stock:91,ic:'coil',img:'',det:['Cajita de 10 espirales','Para patios y ambientes ventilados']},
+  {id:'pegafin',cat:'z',n:'Espiral PEGAFIN',d:'Cajita de 10 espirales',p:4,stock:109,ic:'coil',img:'',det:['Cajita de 10 espirales','Para patios y ambientes ventilados']},
+  {id:'v1',cat:'v',n:'Ventilador modelo 1',d:'Consulta medidas por WhatsApp',p:90,stock:7,ic:'fan',img:'',det:['Pregunta marca y medidas por WhatsApp']},
+  {id:'v2',cat:'v',n:'Ventilador modelo 2',d:'Consulta medidas por WhatsApp',p:120,stock:9,ic:'fan',img:'',det:['Pregunta marca y medidas por WhatsApp']},
+  {id:'vg',cat:'v',n:'Ventilador grande',d:'Consulta medidas por WhatsApp',p:150,stock:2,ic:'fanbig',img:'',det:['Pregunta marca y medidas por WhatsApp']}
+];
+/* ================================ */
+
+const $=i=>document.getElementById(i);
+const sol=n=>'S/ '+n.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtNum=n=>n.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
+const waLink=t=>'https://wa.me/51'+TIENDA.whatsapp+(t?'?text='+encodeURIComponent(t):'');
+const ICON={
+  spray:'<svg viewBox="0 0 120 120"><rect x="38" y="40" width="44" height="70" rx="10" fill="#fff"/><rect x="38" y="40" width="12" height="70" rx="6" fill="#eef6f5"/><rect x="38" y="62" width="44" height="26" fill="#e23d4b"/><rect x="48" y="24" width="24" height="18" rx="4" fill="#0f1f1f"/><rect x="62" y="17" width="20" height="9" rx="3" fill="#0f1f1f"/><g fill="#0b5d63"><circle cx="92" cy="20" r="3"/><circle cx="102" cy="14" r="2"/><circle cx="102" cy="26" r="2"/></g></svg>',
+  plug:'<svg viewBox="0 0 120 120"><rect x="34" y="30" width="52" height="66" rx="14" fill="#fff"/><rect x="34" y="30" width="14" height="66" rx="7" fill="#eef6f5"/><rect x="44" y="40" width="32" height="20" rx="3" fill="#0b5d63"/><rect x="48" y="44" width="24" height="12" rx="2" fill="#5bb8be"/><rect x="48" y="96" width="6" height="16" rx="2" fill="#9aa"/><rect x="66" y="96" width="6" height="16" rx="2" fill="#9aa"/><circle cx="60" cy="76" r="6" fill="#e23d4b"/></svg>',
+  coil:'<svg viewBox="0 0 120 120"><rect x="20" y="44" width="80" height="56" rx="6" fill="#ffc93c"/><rect x="20" y="44" width="80" height="12" rx="6" fill="#e5ad1f"/><path d="M60 86c-14 0-22-5-22-11s10-10 22-10 18 4 18 8-7 7-17 7-14-2-14-5 6-4 13-4" fill="none" stroke="#3a6b2e" stroke-width="5" stroke-linecap="round"/><path d="M78 38c-6-8 6-12 0-20s5-10 0-16" fill="none" stroke="#8aa" stroke-width="3" stroke-linecap="round"/></svg>',
+  fan:'<svg viewBox="0 0 120 120"><rect x="56" y="70" width="8" height="34" fill="#cfdcdb"/><ellipse cx="60" cy="106" rx="24" ry="6" fill="#0b5d63"/><circle cx="60" cy="50" r="38" fill="#0b5d63"/><g transform="translate(60 50)" fill="#8fd8dc"><path d="M0 0C6-24 26-28 28-18S14 0 0 0Z"/><path d="M0 0C6-24 26-28 28-18S14 0 0 0Z" transform="rotate(120)"/><path d="M0 0C6-24 26-28 28-18S14 0 0 0Z" transform="rotate(240)"/><circle r="6" fill="#ffc93c"/></g><circle cx="60" cy="50" r="35" fill="none" stroke="#fff" stroke-width="3"/></svg>',
+  fanbig:'<svg viewBox="0 0 120 120"><rect x="56" y="60" width="8" height="48" fill="#cfdcdb"/><path d="M40 112h40l-6-8H46Z" fill="#0b5d63"/><circle cx="60" cy="42" r="40" fill="#08454a"/><g transform="translate(60 42)" fill="#8fd8dc"><path d="M0 0C6-26 28-30 30-20S14 0 0 0Z"/><path d="M0 0C6-26 28-30 30-20S14 0 0 0Z" transform="rotate(90)"/><path d="M0 0C6-26 28-30 30-20S14 0 0 0Z" transform="rotate(180)"/><path d="M0 0C6-26 28-30 30-20S14 0 0 0Z" transform="rotate(270)"/><circle r="7" fill="#ffc93c"/></g><circle cx="60" cy="42" r="37" fill="none" stroke="#fff" stroke-width="3"/></svg>'
+};
+const pic=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:ICON[p.ic];
+const CATS=[['all','Todos'],['z','Contra zancudos'],['v','Ventiladores']];
+const TITLES={all:'Todos los productos',z:'Contra zancudos',v:'Ventiladores'};
+const S={cart:{},cat:'all',q:'',sort:'dest',step:1,code:null,qv:null,qvq:1};
+try{const c=JSON.parse(localStorage.getItem('pedido-v1')||'{}');if(c&&typeof c==='object')for(const [k,v] of Object.entries(c))if(PRODUCTOS.some(p=>p.id===k)&&v>0)S.cart[k]=v}catch(e){}
+const save=()=>{try{localStorage.setItem('pedido-v1',JSON.stringify(S.cart))}catch(e){}};
+const P=id=>PRODUCTOS.find(p=>p.id===id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600)}
+
+/* info de tienda */
+$('shopName').textContent=TIENDA.nombre;$('fName').textContent=TIENDA.nombre;$('shopCity').textContent=TIENDA.ciudad;
+$('addr').textContent=TIENDA.direccion+', '+TIENDA.ciudad;$('ref').textContent=TIENDA.referencia;$('hours').textContent=TIENDA.horario;
+$('wa').textContent=fmtNum(TIENDA.whatsapp);
+$('fAddr').textContent=TIENDA.direccion+', '+TIENDA.ciudad+'. '+TIENDA.referencia+'.';$('fHours').textContent=TIENDA.horario;
+$('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(TIENDA.direccion+', '+TIENDA.ciudad+', Perú');
+for(const id of ['waBtn','fab','fWa'])$(id).href=waLink('Hola, tengo una consulta sobre sus productos.');
+$('copy').textContent='© '+new Date().getFullYear()+' '+TIENDA.nombre+' · '+TIENDA.ciudad+' · Precios en soles';
+
+/* carrusel */
+const slides=$('slides'),n=slides.children.length;
+$('dots').innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Ir a la promoción ${i+1}" data-dot="${i}"></button>`).join('');
+const cur=()=>Math.round(slides.scrollLeft/slides.clientWidth);
+const go=i=>slides.children[(i+n)%n].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'});
+const dots=()=>[...$('dots').children].forEach((d,i)=>d.setAttribute('aria-current',i===cur()));
+slides.addEventListener('scroll',()=>requestAnimationFrame(dots));dots();
+$('prev').addEventListener('click',()=>go(cur()-1));$('next').addEventListener('click',()=>go(cur()+1));
+let auto=setInterval(()=>{if(!document.hidden)go(cur()+1)},6000);
+slides.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
+
+/* catálogo */
+function renderChips(){$('chips').innerHTML=CATS.map(([k,t])=>`<button type="button" data-cat="${k}" aria-pressed="${S.cat===k}">${t}</button>`).join('');$('ptitle').textContent=S.q?'Resultados para “'+S.q+'”':TITLES[S.cat]}
+function renderGrid(){
+  let list=PRODUCTOS.filter(p=>(S.cat==='all'||p.cat===S.cat)&&(!S.q||norm(p.n+' '+p.d).includes(norm(S.q))));
+  if(S.sort==='asc')list=[...list].sort((a,b)=>a.p-b.p);if(S.sort==='desc')list=[...list].sort((a,b)=>b.p-a.p);
+  $('grid').innerHTML=list.length?list.map(p=>{
+    const inC=S.cart[p.id]||0,left=p.stock-inC;
+    const tag=p.stock<1?'<span class="tag">Agotado</span>':left<1?'<span class="tag s">Todo en tu carrito</span>':p.stock<=3?`<span class="tag">¡Últimas ${p.stock}!</span>`:p.stock<=10?`<span class="tag s">Quedan ${p.stock}</span>`:'';
+    return `<article class="card"><button class="pic" type="button" data-qv="${p.id}" aria-label="Ver ${esc(p.n)}">${pic(p)}${tag}</button>
+      <div class="body"><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><div class="price">${sol(p.p)}</div>
+      <button class="btn b-teal" type="button" data-add="${p.id}" ${left<1?'disabled style="opacity:.45"':''}>${left<1&&inC?'Ya está en tu carrito':inC?'Agregar otro':'<span class="lg">Agregar al carrito</span><span class="sh">Agregar</span>'}</button></div></article>`}).join('')
+    :'<p class="none">No encontramos productos con esa búsqueda.</p>';
+}
+function setCat(c){S.cat=c;S.q='';$('q').value='';renderChips();renderGrid()}
+
+/* vista rápida */
+function openQV(id){const p=P(id);S.qv=id;S.qvq=1;$('qvP').innerHTML=pic(p);$('qvT').textContent=p.n;$('qvD').textContent=p.d;$('qvPr').textContent=sol(p.p);$('qvL').innerHTML=p.det.map(x=>`<li>${esc(x)}</li>`).join('');$('qvQ').textContent=1;$('qvS').textContent=p.stock<=10?'Quedan '+p.stock+' unidades.':'Disponible para recoger en tienda.';show('qv',true)}
+$('qvM').addEventListener('click',()=>{S.qvq=Math.max(1,S.qvq-1);$('qvQ').textContent=S.qvq});
+$('qvPl').addEventListener('click',()=>{const p=P(S.qv);S.qvq=Math.min(S.qvq+1,Math.max(1,p.stock-(S.cart[p.id]||0)));$('qvQ').textContent=S.qvq});
+$('qvAdd').addEventListener('click',()=>{add(S.qv,S.qvq);show('qv',false)});
+
+/* carrito */
+function add(id,q){const p=P(id);const have=S.cart[id]||0;if(have>=p.stock){toast('No hay más stock de este producto');return}S.cart[id]=Math.min(have+q,p.stock);S.code=null;save();renderGrid();renderCart();toast('Agregado: '+p.n)}
+const totals=()=>Object.entries(S.cart).reduce((a,[id,q])=>{const p=P(id);a.n+=q;a.t+=q*p.p;return a},{n:0,t:0});
+function dias(){
+  const f=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'numeric'}),now=new Date(),c=TIENDA.cierre(now.getDay()),late=now.getHours()*60+now.getMinutes()>=c[0]*60+c[1],out=[];
+  for(let i=late?1:0;i<(late?4:3);i++){const d=new Date();d.setDate(d.getDate()+i);const k=TIENDA.cierre(d.getDay());out.push((i===0?'Hoy, ':i===1?'Mañana, ':'')+f.format(d)+' (hasta '+(k[0]-12)+':'+String(k[1]).padStart(2,'0')+' p. m.)')}
+  return out;
+}
+$('recojo').innerHTML=dias().map(d=>`<option>${esc(d)}</option>`).join('');
+function renderCart(){
+  const {n,t}=totals();$('count').textContent=n;$('total').textContent=sol(t);
+  const ids=Object.keys(S.cart);
+  if(!ids.length&&S.step===2)S.step=1;
+  $('lines').innerHTML=ids.length?ids.map(id=>{const p=P(id);return `<div class="li"><div class="th">${pic(p)}</div><div><b>${esc(p.n)}</b><small>${sol(p.p)} c/u</small><br><span class="qty"><button type="button" data-cdec="${id}" aria-label="Quitar uno">−</button><span>${S.cart[id]}</span><button type="button" data-cinc="${id}" aria-label="Agregar uno">+</button></span></div><div style="text-align:right"><b>${sol(p.p*S.cart[id])}</b><button class="rm" type="button" data-del="${id}">Quitar</button></div></div>`}).join('')
+    :'<div class="empty"><p style="font-size:18px;font-weight:600">Tu carrito está vacío</p><p>Agrega productos del catálogo.</p></div>';
+  $('step1').hidden=S.step!==1;$('step2').hidden=S.step!==2;$('step2').style.display=S.step===2?'flex':'none';
+  $('toPay').hidden=S.step!==1;$('toPay').disabled=!ids.length;$('toPay').style.opacity=ids.length?1:.45;
+  $('send').hidden=S.step!==2;$('back').hidden=S.step!==2;
+  [...$('prog').children].forEach((s,i)=>s.classList.toggle('on',i<S.step+(S.step===2&&ready()?1:0)));
+  $('cT').textContent=S.step===1?'Tu carrito':'Datos y pago';
+  const m=document.querySelector('input[name=metodo]:checked').value,num=m==='Plin'?TIENDA.plin:TIENDA.yape,tit=m==='Plin'?TIENDA.titularPlin:TIENDA.titularYape;
+  $('payBox').innerHTML=`Yapea o plinea exactamente<big>${sol(t)}</big><div class="num">${m} <b>${fmtNum(num)}</b><button class="cp" type="button" id="cpy" data-num="${num}">Copiar número</button></div><div style="margin-top:4px">a nombre de <b>${esc(tit)}</b></div>`;
+  validate();
+}
+function ready(){return !validate.msg}
+function code(){if(!S.code){const d=new Date();S.code='P'+String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}return S.code}
+function validate(){
+  const {t}=totals(),nom=$('nombre').value.trim(),cel=$('celular').value.replace(/\D/g,''),op=$('operacion').value.trim(),ok=$('acepto').checked;
+  let e='';
+  if(!nom)e='Escribe tu nombre.';else if(!/^9\d{8}$/.test(cel))e='Escribe tu celular de 9 dígitos.';else if(op.length<4)e='Escribe el número de operación de tu pago.';else if(!ok)e='Marca la casilla de confirmación de pago.';
+  validate.msg=e;
+  const a=$('send');
+  $('err').hidden=!(S.step===2&&e&&(nom||cel||op||ok));$('err').textContent=e;
+  if(e||!t){a.setAttribute('aria-disabled','true');a.style.opacity=.45;a.href='#';$('code').textContent='';return}
+  const m=document.querySelector('input[name=metodo]:checked').value;
+  const lines=Object.entries(S.cart).map(([id,q])=>{const p=P(id);return `• ${q} x ${p.n} = ${sol(q*p.p)}`});
+  a.href=waLink(`Hola, quiero separar mi pedido ${code()}\n\n${lines.join('\n')}\n\nTotal: ${sol(t)}\nNombre: ${nom}\nCelular: ${cel}\nRecojo: ${$('recojo').value}\nPagué por ${m}. N° de operación: ${op}\n\nAdjunto la captura del pago.`);
+  a.setAttribute('aria-disabled','false');a.style.opacity=1;
+  $('code').textContent='Código de tu pedido: '+code()+'. Guárdalo para recoger.';
+}
+
+/* overlays */
+let lastFocus=null;
+function show(id,v){const o=$(id);if(v)lastFocus=document.activeElement;o.classList.toggle('open',v);o.setAttribute('aria-hidden',!v);document.body.style.overflow=v?'hidden':'';if(v)o.querySelector('.x').focus();else lastFocus?.focus?.()}
+
+/* eventos */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-go],[data-cat],[data-add],[data-qv],[data-cinc],[data-cdec],[data-del],[data-close],[data-dot],#cpy');if(!el)return;const d=el.dataset;
+  if(d.go){setCat(d.go);if(el.tagName!=='A')$('productos').scrollIntoView({behavior:'smooth'});return}
+  if(d.cat){setCat(d.cat);return}
+  if(d.add){add(d.add,1);return}
+  if(d.qv){openQV(d.qv);return}
+  if(d.cinc){const p=P(d.cinc);if(S.cart[d.cinc]<p.stock)S.cart[d.cinc]++;else toast('No hay más stock');S.code=null;save();renderGrid();renderCart();return}
+  if(d.cdec){if(--S.cart[d.cdec]<=0)delete S.cart[d.cdec];S.code=null;save();renderGrid();renderCart();return}
+  if(d.del){delete S.cart[d.del];S.code=null;save();renderGrid();renderCart();return}
+  if(d.close){show(d.close,false);return}
+  if(d.dot){go(+d.dot);clearInterval(auto);return}
+  if(el.id==='cpy'){navigator.clipboard?.writeText(d.num).then(()=>toast('Número copiado'),()=>toast('Copia el número: '+fmtNum(d.num)));return}
+});
+$('openCart').addEventListener('click',()=>{renderCart();show('cart',true)});
+$('toPay').addEventListener('click',()=>{if(!Object.keys(S.cart).length)return;S.step=2;renderCart();$('nombre').focus()});
+$('back').addEventListener('click',()=>{S.step=1;renderCart()});
+$('step2').addEventListener('submit',e=>e.preventDefault());
+$('step2').addEventListener('input',renderCart);$('step2').addEventListener('change',renderCart);
+$('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')==='true'){e.preventDefault();$('err').hidden=false;$('err').textContent=validate.msg}else toast('Abriendo WhatsApp…')});
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q)S.cat='all';renderChips();renderGrid()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('productos').scrollIntoView({behavior:'smooth'})});
+$('sort').addEventListener('change',e=>{S.sort=e.target.value;renderGrid()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){show('qv',false);show('cart',false)}});
+
+renderChips();renderGrid();renderCart();
+}
+</script>
+</body>
+</html>
